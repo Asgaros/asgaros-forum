@@ -86,6 +86,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 6. Manage general options
 
 == Changelog ==
+* Changed: Revised post history view in profile to show more text
 = 3.6.1 =
 * Fixed: Broken Access Control in RSS feed
 * Fixed: Broken images and URLs after saving texts

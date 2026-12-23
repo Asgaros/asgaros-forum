@@ -207,22 +207,20 @@ class AsgarosForumProfile {
 
                         foreach ($posts as $post) {
                             echo '<div class="history-element">';
-                                echo '<div class="history-name">';
-                                    $link = $this->asgarosforum->rewrite->get_post_link($post->id, $post->parent_id);
+                                $post_link = $this->asgarosforum->rewrite->get_post_link($post->id, $post->parent_id);
+                                $post_time = $this->asgarosforum->get_activity_timestamp($post->date);
 
-                                    echo '<a class="history-title" href="'.esc_url($link).'">';
-									echo esc_html($this->asgarosforum->cut_string(esc_html(stripslashes(wp_strip_all_tags($post->text))), 100));
+                                echo '<div class="history-name">';
+                                    echo '<a class="history-title" href="'.esc_url($post_link).'">';
+                                    echo esc_html(stripslashes($post->name));
 									echo '</a>';
 
-                                    $topic_link = $this->asgarosforum->rewrite->get_link('topic', $post->parent_id);
-                                    $topic_time = $this->asgarosforum->get_activity_timestamp($post->date);
-
-                                    echo '<span class="history-topic">'.esc_html__('In:', 'asgaros-forum').' <a href="'.esc_url($topic_link).'">';
-									echo esc_html(stripslashes($post->name));
+                                    echo '<span class="history-topic">';
+									echo esc_html($this->asgarosforum->cut_string(esc_html(stripslashes(wp_strip_all_tags($post->text))), 250));
 									echo '</a></span>';
                                 echo '</div>';
 
-                                echo '<div class="history-time">'.esc_html($topic_time).'</div>';
+                                echo '<div class="history-time">'.esc_html($post_time).'</div>';
                             echo '</div>';
                         }
 
