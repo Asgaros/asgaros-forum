@@ -86,6 +86,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 6. Manage general options
 
 == Changelog ==
+* Fixed: Fix possible SQL injection in unread-logic (Fix contributed by Peter Wilfahrt)
 * Fixed: Broken access control in topic subscription feature
 * Fixed: Broken access control in forum subscription feature
 * Performance improvements and code optimizations
