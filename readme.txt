@@ -86,6 +86,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 6. Manage general options
 
 == Changelog ==
+* Changed: Rename text of forum-overview link in the main navigation
 = 3.6.0 =
 * Fixed: Cross Site Scripting (XSS) vulnerability in pagination
 * Fixed: Fix possible SQL injection in unread-logic (Fix contributed by Peter Wilfahrt)

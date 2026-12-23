@@ -1992,7 +1992,7 @@ class AsgarosForum {
 
         return array(
             'menu_class'        => 'home-link',
-            'menu_link_text'    => esc_html__('Forum', 'asgaros-forum'),
+            'menu_link_text'    => esc_html__('Overview', 'asgaros-forum'),
             'menu_url'          => $home_url,
             'menu_login_status' => 0,
             'menu_new_tab'      => false,
