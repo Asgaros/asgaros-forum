@@ -86,6 +86,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 6. Manage general options
 
 == Changelog ==
+* Fixed: Broken access control in topic subscription feature
 = 3.5.0 =
 * Fixed: Broken access control in forum subscription feature
 * Removed: Statusbar from editor

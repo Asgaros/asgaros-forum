@@ -148,6 +148,16 @@ class AsgarosForumNotifications {
             return;
         }
 
+        // Cancel if this user cannot access this category.
+        $topic = $this->asgarosforum->content->get_topic($topic_id);
+        $forum = $this->asgarosforum->content->get_forum($topic->parent_id);
+        $user_id = get_current_user_id();
+        $category_id = $forum->parent_id;
+
+        if (!$this->asgarosforum->permissions->can_access_category($user_id, $category_id)) {
+            return;
+        }
+
         // Cancel if the user is already subscribed to this topic.
         if ($this->is_subscribed('topic', $topic_id)) {
             return;
