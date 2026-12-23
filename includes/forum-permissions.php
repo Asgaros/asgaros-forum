@@ -146,16 +146,6 @@ class AsgarosForumPermissions {
         }
     }
 
-    public function canUserAccessForumCategory($userID, $forumCategoryID) {
-        $access_level = get_term_meta($forumCategoryID, 'category_access', true);
-
-        if ($access_level == 'moderator' && !$this->isModerator($userID)) {
-            return false;
-        }
-
-        return true;
-    }
-
 	// This function checks if the minimum time between new posts for a user has passed.
 	public function check_minimum_time($user_id) {
 		// Allow when there is no minimum time between posts.

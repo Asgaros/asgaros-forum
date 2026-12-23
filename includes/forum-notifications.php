@@ -697,7 +697,7 @@ class AsgarosForumNotifications {
             if (!$canAccess) {
                 unset($data[$key]);
             } else {
-                $canPermAccess = $this->asgarosforum->permissions->canUserAccessForumCategory($user_id, $item->category_id);
+                $canPermAccess = $this->asgarosforum->permissions->can_access_category($user_id, $item->category_id);
 
                 if (!$canPermAccess) {
                     unset($data[$key]);
