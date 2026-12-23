@@ -158,6 +158,11 @@ class AsgarosForumNotifications {
             return;
         }
 
+        // Cancel if this user cannot access this category due to usergroup restrictions.
+        if (!AsgarosForumUserGroups::canUserAccessForumCategory($user_id, $category_id)) {
+            return;
+        }
+
         // Cancel if the user is already subscribed to this topic.
         if ($this->is_subscribed('topic', $topic_id)) {
             return;
@@ -180,6 +185,11 @@ class AsgarosForumNotifications {
         $category_id = $forum->parent_id;
 
         if (!$this->asgarosforum->permissions->can_access_category($user_id, $category_id)) {
+            return;
+        }
+
+        // Cancel if this user cannot access this category due to usergroup restrictions.
+        if (!AsgarosForumUserGroups::canUserAccessForumCategory($user_id, $category_id)) {
             return;
         }
 

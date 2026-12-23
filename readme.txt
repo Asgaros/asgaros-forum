@@ -87,6 +87,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 
 == Changelog ==
 * Fixed: Broken access control in topic subscription feature
+* Fixed: Broken access control in forum subscription feature
 * Performance improvements and code optimizations
 = 3.5.0 =
 * Fixed: Broken access control in forum subscription feature
