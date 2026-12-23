@@ -216,7 +216,13 @@ class AsgarosForumProfile {
 									echo '</a>';
 
                                     echo '<span class="history-topic">';
-									echo esc_html($this->asgarosforum->cut_string(esc_html(stripslashes(wp_strip_all_tags($post->text))), 250));
+
+                                    if ($this->asgarosforum->options['require_login_posts'] && !is_user_logged_in()) {
+                                        echo __('Content is only visible to logged-in users.', 'asgaros-forum');
+                                    } else {
+                                        echo esc_html($this->asgarosforum->cut_string(esc_html(stripslashes(wp_strip_all_tags($post->text))), 250));
+                                    }
+
 									echo '</a></span>';
                                 echo '</div>';
 

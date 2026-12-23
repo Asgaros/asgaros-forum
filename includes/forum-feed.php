@@ -116,7 +116,7 @@ class AsgarosForumFeed {
                         echo '<pubDate>'.esc_html(mysql2date('D, d M Y H:i:s +0000', $element->date, false)).'</pubDate>'.PHP_EOL;
 
                         if ($this->asgarosforum->options['require_login_posts'] && !is_user_logged_in()) {
-                            echo '<description><![CDATA['.esc_html(wp_strip_all_tags(__('Sorry, only logged-in users can access this topic.', 'asgaros-forum'))).']]></description>'.PHP_EOL;
+                            echo '<description><![CDATA['.__('Content is only visible to logged-in users.', 'asgaros-forum').']]></description>'.PHP_EOL;
                         } else {
                             echo '<description><![CDATA['.esc_html(wp_strip_all_tags($element->text)).']]></description>'.PHP_EOL;
                         }
