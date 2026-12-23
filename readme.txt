@@ -3,7 +3,7 @@ Contributors: Asgaros, qualmy91
 Donate link: https://asgaros.com/donate/
 Tags: forum, forums, discussion, community, asgaros
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.3
 Stable tag: 3.5.0
 License: GPLv2 or later
@@ -90,6 +90,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 * Fixed: Broken access control in topic subscription feature
 * Fixed: Broken access control in forum subscription feature
 * Performance improvements and code optimizations
+* Compatibility with WordPress 7.2
 = 3.5.0 =
 * Fixed: Broken access control in forum subscription feature
 * Removed: Statusbar from editor
