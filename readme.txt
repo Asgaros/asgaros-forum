@@ -87,6 +87,8 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 
 == Changelog ==
 * Fixed: Broken Access Control in profile post history
+* Fixed: Broken Access Control in recent posts widget
+* Fixed: Broken Access Control in recent topics widget
 * Changed: Revised post history view in profile to show more text
 * Performance improvements and code optimizations
 = 3.6.1 =
