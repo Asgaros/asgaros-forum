@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Asgaros Forum\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 10:24+0000\n"
+"POT-Creation-Date: 2026-12-24 02:19+0000\n"
 "POT-Revision-Date: Thu Jul 27 2017 00:27:28 GMT+0200 (Mitteleuropäische "
 "Sommerzeit)\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -423,7 +423,7 @@ msgstr ""
 msgid "Badges:"
 msgstr ""
 
-#: includes/forum-profile.php:375
+#: includes/forum-profile.php:379
 msgid "Ban User"
 msgstr ""
 
@@ -438,7 +438,7 @@ msgstr ""
 msgid "Below Topics"
 msgstr ""
 
-#: includes/forum-profile.php:306
+#: includes/forum-profile.php:310
 msgid "Biographical Info:"
 msgstr ""
 
@@ -488,6 +488,11 @@ msgstr ""
 
 #: admin/views/usergroups.php:27
 msgid "Color:"
+msgstr ""
+
+#: includes/forum-feed.php:119 includes/forum-profile.php:221
+#: widgets/widget-recent-posts.php:124 widgets/widget-recent-topics.php:119
+msgid "Content is only visible to logged-in users."
 msgstr ""
 
 #: admin/views/options.php:909
@@ -652,7 +657,7 @@ msgstr ""
 msgid "Edit Post"
 msgstr ""
 
-#: includes/forum-profile.php:362
+#: includes/forum-profile.php:366
 msgid "Edit Profile"
 msgstr ""
 
@@ -753,7 +758,7 @@ msgstr ""
 msgid "First Forum"
 msgstr ""
 
-#: includes/forum-profile.php:265
+#: includes/forum-profile.php:269
 msgid "First Name:"
 msgstr ""
 
@@ -786,7 +791,7 @@ msgstr ""
 msgid "Forum description:"
 msgstr ""
 
-#: widgets/widget-recent-posts.php:195 widgets/widget-recent-topics.php:184
+#: widgets/widget-recent-posts.php:201 widgets/widget-recent-topics.php:190
 msgid "Forum filter:"
 msgstr ""
 
@@ -850,7 +855,7 @@ msgstr ""
 msgid "Global Sticky"
 msgstr ""
 
-#: widgets/widget-recent-posts.php:191
+#: widgets/widget-recent-posts.php:197
 msgid "Group posts by topic"
 msgstr ""
 
@@ -987,10 +992,6 @@ msgstr ""
 msgid "In this category are no forums yet!"
 msgstr ""
 
-#: includes/forum-profile.php:220
-msgid "In:"
-msgstr ""
-
 #: includes/forum-notifications.php:601
 msgid "Individual Subscriptions"
 msgstr ""
@@ -1018,7 +1019,7 @@ msgstr ""
 msgid "Last post:"
 msgstr ""
 
-#: includes/forum-profile.php:292
+#: includes/forum-profile.php:296
 msgid "Last seen:"
 msgstr ""
 
@@ -1047,7 +1048,7 @@ msgstr ""
 msgid "Level 5"
 msgstr ""
 
-#: includes/forum-profile.php:351
+#: includes/forum-profile.php:355
 msgid "Likes Received"
 msgstr ""
 
@@ -1127,11 +1128,11 @@ msgstr ""
 msgid "Megabyte"
 msgstr ""
 
-#: includes/forum-profile.php:335
+#: includes/forum-profile.php:339
 msgid "Member Activity"
 msgstr ""
 
-#: includes/forum-profile.php:299
+#: includes/forum-profile.php:303
 msgid "Member Since:"
 msgstr ""
 
@@ -1347,7 +1348,7 @@ msgstr ""
 msgid "Notify receivers of administrative notifications about new topics"
 msgstr ""
 
-#: widgets/widget-recent-posts.php:175 widgets/widget-recent-topics.php:169
+#: widgets/widget-recent-posts.php:181 widgets/widget-recent-topics.php:175
 msgid "Number of topics to show:"
 msgstr ""
 
@@ -1444,7 +1445,7 @@ msgstr ""
 
 #: includes/forum-profile.php:37 includes/forum-profile.php:63
 #: includes/forum-profile.php:126 includes/forum-profile.php:128
-#: includes/forum-profile.php:444
+#: includes/forum-profile.php:448
 msgid "Profile"
 msgstr ""
 
@@ -1468,7 +1469,7 @@ msgstr ""
 msgid "Read indicator color:"
 msgstr ""
 
-#: widgets/widget-recent-posts.php:125 widgets/widget-recent-topics.php:120
+#: widgets/widget-recent-posts.php:129 widgets/widget-recent-topics.php:124
 msgid "Read More"
 msgstr ""
 
@@ -1496,19 +1497,19 @@ msgstr ""
 msgid "Receivers of administrative notifications:"
 msgstr ""
 
-#: widgets/widget-recent-posts.php:149
+#: widgets/widget-recent-posts.php:155
 msgid "Recent Forum Posts"
 msgstr ""
 
-#: widgets/widget-recent-posts.php:162
+#: widgets/widget-recent-posts.php:168
 msgid "Recent forum posts"
 msgstr ""
 
-#: widgets/widget-recent-topics.php:144
+#: widgets/widget-recent-topics.php:150
 msgid "Recent Forum Topics"
 msgstr ""
 
-#: widgets/widget-recent-topics.php:157
+#: widgets/widget-recent-topics.php:163
 msgid "Recent forum topics"
 msgstr ""
 
@@ -1528,7 +1529,7 @@ msgstr ""
 msgid "Remove Poll"
 msgstr ""
 
-#: includes/forum-profile.php:346
+#: includes/forum-profile.php:350
 msgid "Replies Created"
 msgstr ""
 
@@ -1643,7 +1644,7 @@ msgstr ""
 msgid "Show author posts counter"
 msgstr ""
 
-#: widgets/widget-recent-posts.php:181 widgets/widget-recent-topics.php:175
+#: widgets/widget-recent-posts.php:187 widgets/widget-recent-topics.php:181
 msgid "Show avatars"
 msgstr ""
 
@@ -1663,7 +1664,7 @@ msgstr ""
 msgid "Show edit date"
 msgstr ""
 
-#: widgets/widget-recent-posts.php:186 widgets/widget-recent-topics.php:180
+#: widgets/widget-recent-posts.php:192 widgets/widget-recent-topics.php:186
 msgid "Show excerpt"
 msgstr ""
 
@@ -1750,7 +1751,7 @@ msgstr ""
 msgid "Signature"
 msgstr ""
 
-#: includes/forum-profile.php:316
+#: includes/forum-profile.php:320
 msgid "Signature:"
 msgstr ""
 
@@ -1774,7 +1775,7 @@ msgstr ""
 msgid "Sorry, only logged-in users can access this category."
 msgstr ""
 
-#: includes/forum-feed.php:119 includes/forum.php:652
+#: includes/forum.php:652
 msgid "Sorry, only logged-in users can access this topic."
 msgstr ""
 
@@ -1938,7 +1939,7 @@ msgstr ""
 msgid "This topic is pinned"
 msgstr ""
 
-#: includes/forum-profile.php:236 includes/forum-profile.php:381
+#: includes/forum-profile.php:240 includes/forum-profile.php:385
 msgid "This user does not exist."
 msgstr ""
 
@@ -1962,7 +1963,7 @@ msgstr ""
 msgid "Title Separator"
 msgstr ""
 
-#: widgets/widget-recent-posts.php:170 widgets/widget-recent-topics.php:164
+#: widgets/widget-recent-posts.php:176 widgets/widget-recent-topics.php:170
 #: widgets/widget-search.php:61
 msgid "Title:"
 msgstr ""
@@ -1992,7 +1993,7 @@ msgstr ""
 msgid "Topics"
 msgstr ""
 
-#: includes/forum-profile.php:341
+#: includes/forum-profile.php:345
 msgid "Topics Started"
 msgstr ""
 
@@ -2004,7 +2005,7 @@ msgstr ""
 msgid "Unapproved Topics"
 msgstr ""
 
-#: includes/forum-profile.php:371
+#: includes/forum-profile.php:375
 msgid "Unban User"
 msgstr ""
 
@@ -2071,7 +2072,7 @@ msgstr ""
 msgid "Usergroups updated."
 msgstr ""
 
-#: includes/forum-memberslist.php:172 includes/forum-profile.php:275
+#: includes/forum-memberslist.php:172 includes/forum-profile.php:279
 #: includes/forum-usergroups.php:515 includes/forum-usergroups.php:532
 msgid "Usergroups:"
 msgstr ""
@@ -2121,7 +2122,7 @@ msgstr ""
 msgid "Vote"
 msgstr ""
 
-#: includes/forum-profile.php:284
+#: includes/forum-profile.php:288
 msgid "Website:"
 msgstr ""
 
@@ -2245,7 +2246,7 @@ msgstr ""
 msgid "You need to log in to create posts and topics."
 msgstr ""
 
-#: includes/forum-profile.php:191 includes/forum-profile.php:253
+#: includes/forum-profile.php:191 includes/forum-profile.php:257
 msgid "You need to login to have access to profiles."
 msgstr ""
 
