@@ -44,6 +44,9 @@ class AsgarosForumPagination {
     public function renderPagination($location, $sourceID = false, $element_counter = false) {
         $current_page = $this->asgarosforum->current_page;
         $num_pages    = 0;
+
+        // We keep URL-escaping disabled at this point of time because the URL requires further processing at a later point of time.
+        // Otherwise, URLs will be broken when the plain permalink structure is used.
         $select_url   = $this->asgarosforum->get_link('current', false, false, '', false);
 
         if ($location == $this->asgarosforum->tables->posts) {
@@ -90,13 +93,13 @@ class AsgarosForumPagination {
 			// First page
 			if ($current_page >= 2) {
 				$link = remove_query_arg('part', $select_url);
-				$out .= '<a href="'.$link.'"><i class="fas fa-fast-backward"></i></a>';
+				$out .= '<a href="'.esc_url($link).'"><i class="fas fa-fast-backward"></i></a>';
 			}
 
 			// Previous page
 			if ($current_page >= 1) {
 				$link = add_query_arg('part', ($current_page + 1) - 1, $select_url);
-				$out .= '<a href="'.$link.'"><i class="fas fa-step-backward"></i> '.__('Previous', 'asgaros-forum').'</a>';
+				$out .= '<a href="'.esc_url($link).'"><i class="fas fa-step-backward"></i> '.__('Previous', 'asgaros-forum').'</a>';
 			}
 
 			$out .= '<strong>'.sprintf(__('Page %1$s of %2$s', 'asgaros-forum'), number_format_i18n($current_page + 1), number_format_i18n($num_pages)).'</strong>';
@@ -104,13 +107,13 @@ class AsgarosForumPagination {
 			// Next page
 			if (($current_page + 1) < $num_pages) {
 				$link = add_query_arg('part', ($current_page + 1) + 1, $select_url);
-				$out .= '<a href="'.$link.'">'.__('Next', 'asgaros-forum').' <i class="fas fa-step-forward"></i></a>';
+				$out .= '<a href="'.esc_url($link).'">'.__('Next', 'asgaros-forum').' <i class="fas fa-step-forward"></i></a>';
 			}
 
 			// Last page
 			if (($current_page + 1) < ($num_pages - 1)) {
 				$link = add_query_arg('part', $num_pages, $select_url);
-				$out .= '<a href="'.$link.'"><i class="fas fa-fast-forward"></i></a>';
+				$out .= '<a href="'.esc_url($link).'"><i class="fas fa-fast-forward"></i></a>';
 			}
 
             $out .= '</div>';

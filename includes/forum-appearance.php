@@ -101,7 +101,8 @@ class AsgarosForumAppearance {
 
             // Try to set og:image-tag when we are in a topic. A check for the element-ID
             // is required to prevent an error in case that this topic does not exist.
-			if ($this->asgarosforum->current_view === 'topic' && $this->asgarosforum->current_element) {
+            // Furthermore, the og:image tag is only generated as long as no error is set.
+			if ($this->asgarosforum->current_view === 'topic' && $this->asgarosforum->current_element && $this->asgarosforum->error === false) {
 				$first_post = $this->asgarosforum->content->get_first_post($this->asgarosforum->current_element);
 
 				if ($first_post) {

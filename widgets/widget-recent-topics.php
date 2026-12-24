@@ -113,12 +113,18 @@ class AsgarosForumRecentTopics_Widget extends WP_Widget {
                 $output .= '<span class="post-author">'.__('by', 'asgaros-forum').'&nbsp;<b>'.$this->asgarosforum->getUsername($element->author_id).'</b></span>';
 
                 if ($show_excerpt) {
-                    $text = esc_html(stripslashes(wp_strip_all_tags(strip_shortcodes($element->text))));
-                    $text = $this->asgarosforum->cut_string($text, $excerpt_length);
+                    $output .= '<span class="post-excerpt">';
 
-                    if (!empty($text)) {
-                        $output .= '<span class="post-excerpt">'.$text.'&nbsp;<a class="post-read-more" href="'.$link.'">'.__('Read More', 'asgaros-forum').'</a></span>';
+                    if ($this->asgarosforum->options['require_login_posts'] && !is_user_logged_in()) {
+                        $output .= __('Content is only visible to logged-in users.', 'asgaros-forum');
+                    } else {
+                        $text = esc_html(stripslashes(wp_strip_all_tags(strip_shortcodes($element->text))));
+                        $text = $this->asgarosforum->cut_string($text, $excerpt_length);
+
+                        $output .= $text.'&nbsp;<a class="post-read-more" href="'.$link.'">'.__('Read More', 'asgaros-forum').'</a>';
                     }
+
+                    $output .= '</span>';
                 }
 
                 $output .= '<span class="post-date">'.$this->asgarosforum->get_activity_timestamp($element->date).$count_answers_i18n_text.'</span>';
