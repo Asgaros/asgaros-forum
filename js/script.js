@@ -6,13 +6,27 @@ window.FontAwesomeConfig = {
 (function($) {
     $(document).ready(function() {
         // Handle click on reaction-icon.
-        $(document).on('click', '#af-wrapper .post-reactions a', function(e) {
+        $(document).on('click', '#af-wrapper > .post-element > .post-wrapper > .post-footer > .post-reactions > a', function(e) {
             e.preventDefault();
 
             // Get relevant data first.
             var post_id  = $(this).attr('data-post-id');
             var reaction = $(this).attr('data-reaction');
 
+            // Do data validation and cancel early if necessary.
+            var validate_post_id = /^\d+$/;
+
+            if (!validate_post_id.test(post_id)) {
+                return;
+            }
+            
+            var validate_reaction = /^[a-zA-Z0-9-]+$/;
+
+            if (!validate_reaction.test(reaction)) {
+                return;
+            }
+            
+            // Send the request.
             $.ajax({
                 url: wpApiSettings.root+'asgaros-forum/v1/reaction/'+post_id+'/'+reaction,
                 method: 'POST',
@@ -137,7 +151,7 @@ window.FontAwesomeConfig = {
             checkUploadsMaximumNumber();
         });
 
-        $('.uploaded-files a.delete').click(function() {
+        $('#af-wrapper > #forum-editor-form .uploaded-files a.delete').click(function() {
             var filename = $(this).attr('data-filename');
             $('#files-to-delete').append('<input type="hidden" name="deletefile[]" value="'+filename+'">');
             $(this).parent().remove();

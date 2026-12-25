@@ -2676,4 +2676,30 @@ class AsgarosForum {
 		echo wp_kses_post($this->error);
 		echo '</div>';
 	}
+
+    // A custom wp_kses function.
+    public function kses_filter($data) {
+        // Get allowed HTML.
+        $allowed_html           = wp_kses_allowed_html('post');
+
+        // Allow iframes.
+        $allowed_html['iframe'] = array(
+            'width'           => true,
+            'height'          => true,
+            'src'             => true,
+            'frameborder'     => true,
+            'allowfullscreen' => true,
+        );
+
+        // Filter data-* attributes to avoid cross-side scripting via other functionalities such as reactions.
+        foreach ($allowed_html as $key => $value) {
+            unset($value['data-*']);
+            $allowed_html[$key] = $value;
+        }
+
+        // Filter data.
+        $data = wp_kses($data, $allowed_html);
+        
+        return $data;
+    }
 }
