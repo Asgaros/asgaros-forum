@@ -176,7 +176,7 @@ echo '<div class="post-element '.esc_attr($highlight_class).' '.esc_attr($first_
             $signature = $this->get_signature($post->author_id);
 
             if ($signature !== false) {
-                echo '<div class="signature">'.wp_kses_post($signature).'</div>';
+                echo '<div class="signature">'.$this->kses_filter($signature).'</div>';
             }
         }
 
