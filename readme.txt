@@ -87,6 +87,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 
 == Changelog ==
 * Fixed: Cross Site Request Forgery (CSRF) vulnerability in post content
+* Changed: Forum and topic icons are now clickable
 * Performance improvements and code optimizations
 = 3.6.2 =
 * Fixed: Broken Access Control in profile post history

@@ -977,8 +977,8 @@ class AsgarosForum {
 				$forum_icon = (empty($forum_icon)) ? 'fas fa-comments' : $forum_icon;
                 $forum_link = $this->get_link('forum', absint($forum->id));
 
-				echo '<div class="forum-status '.esc_attr($unread_status).'">';
-                    echo '<i class="'.esc_attr($forum_icon).'"></i>';
+				echo '<div class="forum-status">';
+                    echo '<a href="'.esc_url($forum_link).'"><i class="'.esc_attr($forum_icon).' '.esc_attr($unread_status).'"></i></a>';
                 echo '</div>';
 				echo '<div class="forum-name">';
 					echo '<a class="forum-title" href="'.esc_url($forum_link).'">';
@@ -1035,7 +1035,9 @@ class AsgarosForum {
         $topic_title   = esc_html(stripslashes($topic_object->name));
 
         echo '<div class="content-element topic '.esc_attr($topic_type).'">';
-            echo '<div class="topic-status '.esc_attr($unread_status).'"><i class="far fa-comments"></i></div>';
+            echo '<div class="topic-status">';
+                echo '<a href="'.esc_url($this->get_link('topic', absint($topic_object->id))).'"><i class="far fa-comments '.esc_attr($unread_status).'"></i></a>';
+            echo '</div>';
             echo '<div class="topic-name">';
                 if ($this->is_topic_sticky($topic_object->id)) {
                     echo '<span class="topic-icon fas fa-thumbtack" title="'.esc_attr__('This topic is pinned', 'asgaros-forum').'"></span>';
