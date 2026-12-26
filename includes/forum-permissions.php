@@ -514,9 +514,16 @@ class AsgarosForumPermissions {
 
     // Checks if a user can access a category.
     public function can_access_category($user_id, $category_id) {
+        // Get the access level of the category first.
         $category_access_level = get_term_meta($category_id, 'category_access', true);
 
+        // Check moderator access.
         if ($category_access_level === 'moderator' && !$this->isModerator($user_id)) {
+            return false;
+        }
+
+        // Check usergroup access.
+        if (!AsgarosForumUserGroups::canUserAccessForumCategory($user_id, $category_id)) {
             return false;
         }
 

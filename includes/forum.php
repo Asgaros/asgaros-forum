@@ -624,8 +624,7 @@ class AsgarosForum {
             return;
         }
 
-        // Check category access.
-        // Can be possibly combined with the can_access_category() function.
+        // Check category access, also considering usergroup restrictions.
         $this->category_access_level = get_term_meta($this->current_category, 'category_access', true);
 
         if ($this->category_access_level) {
@@ -633,15 +632,11 @@ class AsgarosForum {
                 $this->error = __('Sorry, only logged-in users can access this category.', 'asgaros-forum');
                 return;
             }
-
-            if ($this->category_access_level === 'moderator' && !$this->permissions->isModerator('current')) {
-                $this->error = __('Sorry, you cannot access this area.', 'asgaros-forum');
-                return;
-            }
         }
 
-        // Check usergroups access.
-        if (!AsgarosForumUserGroups::checkAccess($this->current_category)) {
+        global $user_ID;
+        
+        if (!$this->permissions->can_access_category($user_ID, $this->current_category)) {
             $this->error = __('Sorry, you cannot access this area.', 'asgaros-forum');
             return;
         }

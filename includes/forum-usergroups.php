@@ -593,28 +593,6 @@ class AsgarosForumUserGroups {
         return self::canUserAccessForumCategory($user_ID, $forumCategoryID);
     }
 
-    // Makes sure that only users who have access to the forum category will receive mails.
-    public static function filterSubscriberMails($mails, $category_id) {
-        // Only filter when there are mails.
-        if (!empty($mails)) {
-            foreach ($mails as $key => $mail) {
-                // Get the user of the mail.
-                $userObject = get_user_by('email', $mail);
-
-                if (!empty($userObject)) {
-                    $canAccess = self::canUserAccessForumCategory($userObject->ID, $category_id);
-
-                    // When the user cant access the usergroup, remove it from the mail list.
-                    if (!$canAccess) {
-                        unset($mails[$key]);
-                    }
-                }
-            }
-        }
-
-        return $mails;
-    }
-
     public static function showUserProfileFields($userID) {
         $output              = '';
         $userGroupCategories = self::getUserGroupCategories(true);

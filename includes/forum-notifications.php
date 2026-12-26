@@ -148,18 +148,13 @@ class AsgarosForumNotifications {
             return;
         }
 
-        // Cancel if this user cannot access this category.
+        // Cancel if this user cannot access this category, also considering usergroup restrictions.
         $topic = $this->asgarosforum->content->get_topic($topic_id);
         $forum = $this->asgarosforum->content->get_forum($topic->parent_id);
         $user_id = get_current_user_id();
         $category_id = $forum->parent_id;
 
         if (!$this->asgarosforum->permissions->can_access_category($user_id, $category_id)) {
-            return;
-        }
-
-        // Cancel if this user cannot access this category due to usergroup restrictions.
-        if (!AsgarosForumUserGroups::canUserAccessForumCategory($user_id, $category_id)) {
             return;
         }
 
@@ -179,17 +174,12 @@ class AsgarosForumNotifications {
             return;
         }
 
-        // Cancel if this user cannot access this category.
+        // Cancel if this user cannot access this category, also considering usergroup restrictions.
         $forum = $this->asgarosforum->content->get_forum($forum_id);
         $user_id = get_current_user_id();
         $category_id = $forum->parent_id;
 
         if (!$this->asgarosforum->permissions->can_access_category($user_id, $category_id)) {
-            return;
-        }
-
-        // Cancel if this user cannot access this category due to usergroup restrictions.
-        if (!AsgarosForumUserGroups::canUserAccessForumCategory($user_id, $category_id)) {
             return;
         }
 
@@ -315,12 +305,10 @@ class AsgarosForumNotifications {
             }
         }
 
-        // Remove non-moderators from mailing list.
-        if ($this->asgarosforum->category_access_level == 'moderator') {
-            foreach ($topic_subscribers as $key => $subscriber) {
-                if (!$this->asgarosforum->permissions->isModerator($subscriber->id)) {
-                    unset($topic_subscribers[$key]);
-                }
+        // Remove users from mailing list who cannot access this category, also considering usergroup restrictions.
+        foreach ($topic_subscribers as $key => $subscriber) {
+            if (!$this->asgarosforum->permissions->can_access_category($subscriber->id, $forum->parent_id)) {
+                unset($topic_subscribers[$key]);
             }
         }
 
@@ -328,9 +316,6 @@ class AsgarosForumNotifications {
         foreach ($topic_subscribers as $subscriber) {
             $this->add_to_mailing_list($subscriber->user_email);
         }
-
-        // Filter mailing list based on usergroups configuration.
-        $this->mailing_list = AsgarosForumUserGroups::filterSubscriberMails($this->mailing_list, $forum->parent_id);
 
         // Remove receivers which are inside the ignore-list.
         if ($ignore_list !== false) {
@@ -437,12 +422,10 @@ class AsgarosForumNotifications {
                 }
             }
 
-            // Remove non-moderators from mailing list.
-            if ($this->asgarosforum->category_access_level == 'moderator') {
-                foreach ($forum_subscribers as $key => $subscriber) {
-                    if (!$this->asgarosforum->permissions->isModerator($subscriber->id)) {
-                        unset($forum_subscribers[$key]);
-                    }
+            // Remove users from mailing list who cannot access this category, also considering usergroup restrictions.
+            foreach ($forum_subscribers as $key => $subscriber) {
+                if (!$this->asgarosforum->permissions->can_access_category($subscriber->id, $forum->parent_id)) {
+                    unset($forum_subscribers[$key]);
                 }
             }
 
@@ -450,9 +433,6 @@ class AsgarosForumNotifications {
             foreach ($forum_subscribers as $subscriber) {
                 $this->add_to_mailing_list($subscriber->user_email);
             }
-
-            // Filter mailing list based on usergroups configuration.
-            $this->mailing_list = AsgarosForumUserGroups::filterSubscriberMails($this->mailing_list, $forum->parent_id);
         }
 
         // Add receivers of administrative notifications to the mailing list when the corresponding option is enabled.
@@ -712,16 +692,10 @@ class AsgarosForumNotifications {
     public function filter_list($data, $user_id) {
         // Filter the list based on category.
         foreach ($data as $key => $item) {
-            $canAccess = AsgarosForumUserGroups::canUserAccessForumCategory($user_id, $item->category_id);
+            $canAccess = $this->asgarosforum->permissions->can_access_category($user_id, $item->category_id);
 
             if (!$canAccess) {
                 unset($data[$key]);
-            } else {
-                $canPermAccess = $this->asgarosforum->permissions->can_access_category($user_id, $item->category_id);
-
-                if (!$canPermAccess) {
-                    unset($data[$key]);
-                }
             }
         }
 
