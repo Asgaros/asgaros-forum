@@ -86,6 +86,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 6. Manage general options
 
 == Changelog ==
+* Fixed: A subsite administrator could assign forum roles to users of other sites in a multisite environment (reported by Muni Nitish Kumar Yaddala)
 = 3.6.3 =
 * Fixed: Cross Site Request Forgery (CSRF) vulnerability in post content
 * Changed: Forum and topic icons are now clickable
@@ -103,7 +104,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 * Changed: Rename text of forum-overview link in the main navigation
 = 3.6.0 =
 * Fixed: Cross Site Scripting (XSS) vulnerability in pagination
-* Fixed: Fix possible SQL injection in unread-logic (Fix contributed by Peter Wilfahrt)
+* Fixed: Fix possible SQL injection in unread-logic (reported by Peter Wilfahrt)
 * Fixed: Broken access control in topic subscription feature
 * Fixed: Broken access control in forum subscription feature
 * Performance improvements and code optimizations

@@ -129,19 +129,22 @@ class AsgarosForumPermissions {
     public function set_forum_role($user_id, $role) {
         // Ensure that forum role cannot get changed for site administrators.
         if (!$this->isSiteAdministrator($user_id)) {
-            switch ($role) {
-                case 'normal':
-                    delete_user_meta($user_id, 'asgarosforum_role');
-                    break;
-                case 'moderator':
-                    update_user_meta($user_id, 'asgarosforum_role', 'moderator');
-                    break;
-                case 'administrator':
-                    update_user_meta($user_id, 'asgarosforum_role', 'administrator');
-                    break;
-                case 'banned':
-                    update_user_meta($user_id, 'asgarosforum_role', 'banned');
-                    break;
+            // Check if the current user has permission to edit the given user's meta data.
+            if (current_user_can('edit_user', $user_id)) {
+                switch ($role) {
+                    case 'normal':
+                        delete_user_meta($user_id, 'asgarosforum_role');
+                        break;
+                    case 'moderator':
+                        update_user_meta($user_id, 'asgarosforum_role', 'moderator');
+                        break;
+                    case 'administrator':
+                        update_user_meta($user_id, 'asgarosforum_role', 'administrator');
+                        break;
+                    case 'banned':
+                        update_user_meta($user_id, 'asgarosforum_role', 'banned');
+                        break;
+                }
             }
         }
     }
