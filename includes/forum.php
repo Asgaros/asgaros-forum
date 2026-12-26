@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 class AsgarosForum {
-    public $version               = '3.6.3';
+    public $version               = '3.6.4';
     public $executePlugin         = false;
     public $db                    = null;
     public $tables                = null;
