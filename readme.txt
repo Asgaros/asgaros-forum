@@ -88,6 +88,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 == Changelog ==
 * Fixed: A subsite administrator could assign forum roles to users of other sites in a multisite environment (reported by Muni Nitish Kumar Yaddala)
 * Fixed: Reactions could be added to posts in forums the user cannot access (reported by Aabideen Bangash)
+* Fixed: Display issues with some themes
 * Performance improvements and code optimizations
 = 3.6.3 =
 * Fixed: Cross Site Request Forgery (CSRF) vulnerability in post content
