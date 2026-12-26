@@ -86,6 +86,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 6. Manage general options
 
 == Changelog ==
+* Fixed: Cross Site Scripting (XSS) vulnerability in mentioning functionality
 = 3.6.4 =
 * Fixed: A subsite administrator could assign forum roles to users of other sites in a multisite environment (reported by Muni Nitish Kumar Yaddala)
 * Fixed: Reactions could be added to posts in forums the user cannot access (reported by Aabideen Bangash)

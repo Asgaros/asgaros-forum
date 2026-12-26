@@ -155,7 +155,16 @@ class AsgarosForumMentioning {
 
     public function nice_name_to_link($content) {
         if ($this->asgarosforum->options['enable_mentioning']) {
-            $content = preg_replace_callback($this->regex_users, array($this, 'create_link'), $content);
+            // Replace mentions only in text nodes.
+            $content_split = wp_html_split($content);
+
+            foreach ($content_split as $key => $value) {
+                if (strpos($value, '<') !== 0) {
+                    $content_split[$key] = preg_replace_callback($this->regex_users, array($this, 'create_link'), $value);
+                }
+            }
+        
+            $content = implode('', $content_split);
         }
 
         return $content;
