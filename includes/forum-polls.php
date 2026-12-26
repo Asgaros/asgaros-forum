@@ -320,6 +320,11 @@ class AsgarosForumPolls {
             return;
         }
 
+        // Ensure that the user can access the category in which the topic resides in.
+        if (!$this->asgarosforum->permissions->can_access_category($user_id, $this->asgarosforum->current_category)) {
+            return;
+        }
+
         // Ensure that an option got selected.
         $votes = (!empty($_POST['poll-option'])) ? array_map('sanitize_key', $_POST['poll-option']) : false;
 
