@@ -320,6 +320,16 @@ class AsgarosForumPolls {
             return;
         }
 
+        // Ensure that the user can access the category in which the topic resides in.
+        if (!$this->asgarosforum->permissions->can_access_category($user_id, $this->asgarosforum->current_category)) {
+            return;
+        }
+
+        // Verfiy nonce.
+        if (empty($_REQUEST['_wpnonce']) || !wp_verify_nonce(sanitize_key($_REQUEST['_wpnonce']), 'asgaros_forum_poll_vote')) {
+            return;
+        }
+
         // Ensure that an option got selected.
         $votes = (!empty($_POST['poll-option'])) ? array_map('sanitize_key', $_POST['poll-option']) : false;
 
@@ -408,6 +418,11 @@ class AsgarosForumPolls {
 
         echo '<div id="poll-panel">';
         echo '<form method="post" action="'.esc_url($this->asgarosforum->get_link('topic', $topic_id)).'">';
+            // Render nonce if a user can vote.
+            if ($can_vote) {
+                wp_nonce_field('asgaros_forum_poll_vote');
+            }
+
             echo '<div id="poll-headline">';
                 echo '<span class="fas fa-poll-h"></span>';
                 echo esc_html(stripslashes($poll->title));

@@ -23,6 +23,7 @@
 	box-shadow: none;
 	font-size: inherit; /* comp */
 	font-weight: inherit; /* comp */
+    outline: none; /* comp */
 }
 #af-wrapper a:hover {
 	text-decoration: underline;
@@ -255,6 +256,7 @@
 	box-sizing: border-box;
 	width: auto;
 	text-align: center;
+    outline: none; /* comp */
 }
 #af-wrapper .button:hover {
 	text-decoration: none;
@@ -793,6 +795,7 @@
 	text-align: left; /* comp */
 	position: static; /* comp */
 	width: auto; /* comp */
+    outline: none; /* comp */
 }
 #af-wrapper #forum-navigation a:first-child,
 #af-wrapper #forum-navigation-mobile a:first-child {

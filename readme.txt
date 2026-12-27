@@ -5,7 +5,7 @@ Tags: forum, forums, discussion, community, asgaros
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 5.3
-Stable tag: 3.6.2
+Stable tag: 3.6.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,19 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 6. Manage general options
 
 == Changelog ==
+= 3.6.5 =
+* Fixed: Cross Site Scripting (XSS) vulnerability in mentioning functionality
+= 3.6.4 =
+* Fixed: A subsite administrator could assign forum roles to users of other sites in a multisite environment (reported by Muni Nitish Kumar Yaddala)
+* Fixed: Reactions could be added to posts in forums the user cannot access (reported by Aabideen Bangash)
+* Fixed: Poll votes could be cast in private topics (reported by Aabideen Bangash)
+* Fixed: Cross Site Request Forgery (CSRF) vulnerability for poll votes (reported by Abdullah Kareem)
+* Fixed: Display issues with some themes
+* Performance improvements and code optimizations
+= 3.6.3 =
+* Fixed: Cross Site Request Forgery (CSRF) vulnerability in post content
+* Changed: Forum and topic icons are now clickable
+* Performance improvements and code optimizations
 = 3.6.2 =
 * Fixed: Broken Access Control in profile post history
 * Fixed: Broken Access Control in recent posts widget
@@ -101,7 +114,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 * Changed: Rename text of forum-overview link in the main navigation
 = 3.6.0 =
 * Fixed: Cross Site Scripting (XSS) vulnerability in pagination
-* Fixed: Fix possible SQL injection in unread-logic (Fix contributed by Peter Wilfahrt)
+* Fixed: Fix possible SQL injection in unread-logic (reported by Peter Wilfahrt)
 * Fixed: Broken access control in topic subscription feature
 * Fixed: Broken access control in forum subscription feature
 * Performance improvements and code optimizations

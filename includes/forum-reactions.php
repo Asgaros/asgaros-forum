@@ -237,6 +237,15 @@ class AsgarosForumReactions {
             return false;
         }
 
+        // ... and the user can access the category ...
+        $post  = $this->asgarosforum->content->get_post($post_id);
+        $topic = $this->asgarosforum->content->get_topic($post->parent_id);
+        $forum = $this->asgarosforum->content->get_forum($topic->parent_id);
+
+        if (!$this->asgarosforum->permissions->can_access_category($user_id, $forum->parent_id)) {
+            return false;
+        }
+
         // ... and the reaction is not empty ...
         if (empty($reaction)) {
             return false;

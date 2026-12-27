@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 }
 
 class AsgarosForum {
-    public $version               = '3.6.2';
+    public $version               = '3.6.5';
     public $executePlugin         = false;
     public $db                    = null;
     public $tables                = null;
@@ -626,8 +626,7 @@ class AsgarosForum {
             return;
         }
 
-        // Check category access.
-        // Can be possibly combined with the can_access_category() function.
+        // Check category access, also considering usergroup restrictions.
         $this->category_access_level = get_term_meta($this->current_category, 'category_access', true);
 
         if ($this->category_access_level) {
@@ -635,15 +634,11 @@ class AsgarosForum {
                 $this->error = __('Sorry, only logged-in users can access this category.', 'asgaros-forum');
                 return;
             }
-
-            if ($this->category_access_level === 'moderator' && !$this->permissions->isModerator('current')) {
-                $this->error = __('Sorry, you cannot access this area.', 'asgaros-forum');
-                return;
-            }
         }
 
-        // Check usergroups access.
-        if (!AsgarosForumUserGroups::checkAccess($this->current_category)) {
+        global $user_ID;
+        
+        if (!$this->permissions->can_access_category($user_ID, $this->current_category)) {
             $this->error = __('Sorry, you cannot access this area.', 'asgaros-forum');
             return;
         }
@@ -984,8 +979,8 @@ class AsgarosForum {
 				$forum_icon = (empty($forum_icon)) ? 'fas fa-comments' : $forum_icon;
                 $forum_link = $this->get_link('forum', absint($forum->id));
 
-				echo '<div class="forum-status '.esc_attr($unread_status).'">';
-                    echo '<i class="'.esc_attr($forum_icon).'"></i>';
+				echo '<div class="forum-status">';
+                    echo '<a href="'.esc_url($forum_link).'"><i class="'.esc_attr($forum_icon).' '.esc_attr($unread_status).'"></i></a>';
                 echo '</div>';
 				echo '<div class="forum-name">';
 					echo '<a class="forum-title" href="'.esc_url($forum_link).'">';
@@ -1042,7 +1037,9 @@ class AsgarosForum {
         $topic_title   = esc_html(stripslashes($topic_object->name));
 
         echo '<div class="content-element topic '.esc_attr($topic_type).'">';
-            echo '<div class="topic-status '.esc_attr($unread_status).'"><i class="far fa-comments"></i></div>';
+            echo '<div class="topic-status">';
+                echo '<a href="'.esc_url($this->get_link('topic', absint($topic_object->id))).'"><i class="far fa-comments '.esc_attr($unread_status).'"></i></a>';
+            echo '</div>';
             echo '<div class="topic-name">';
                 if ($this->is_topic_sticky($topic_object->id)) {
                     echo '<span class="topic-icon fas fa-thumbtack" title="'.esc_attr__('This topic is pinned', 'asgaros-forum').'"></span>';
@@ -2683,4 +2680,30 @@ class AsgarosForum {
 		echo wp_kses_post($this->error);
 		echo '</div>';
 	}
+
+    // A custom wp_kses function.
+    public function kses_filter($data) {
+        // Get allowed HTML.
+        $allowed_html           = wp_kses_allowed_html('post');
+
+        // Allow iframes.
+        $allowed_html['iframe'] = array(
+            'width'           => true,
+            'height'          => true,
+            'src'             => true,
+            'frameborder'     => true,
+            'allowfullscreen' => true,
+        );
+
+        // Filter data-* attributes to avoid cross-side scripting via other functionalities such as reactions.
+        foreach ($allowed_html as $key => $value) {
+            unset($value['data-*']);
+            $allowed_html[$key] = $value;
+        }
+
+        // Filter data.
+        $data = wp_kses($data, $allowed_html);
+        
+        return $data;
+    }
 }

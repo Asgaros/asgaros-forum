@@ -129,19 +129,22 @@ class AsgarosForumPermissions {
     public function set_forum_role($user_id, $role) {
         // Ensure that forum role cannot get changed for site administrators.
         if (!$this->isSiteAdministrator($user_id)) {
-            switch ($role) {
-                case 'normal':
-                    delete_user_meta($user_id, 'asgarosforum_role');
-                    break;
-                case 'moderator':
-                    update_user_meta($user_id, 'asgarosforum_role', 'moderator');
-                    break;
-                case 'administrator':
-                    update_user_meta($user_id, 'asgarosforum_role', 'administrator');
-                    break;
-                case 'banned':
-                    update_user_meta($user_id, 'asgarosforum_role', 'banned');
-                    break;
+            // Check if the current user has permission to edit the given user's meta data.
+            if (current_user_can('edit_user', $user_id)) {
+                switch ($role) {
+                    case 'normal':
+                        delete_user_meta($user_id, 'asgarosforum_role');
+                        break;
+                    case 'moderator':
+                        update_user_meta($user_id, 'asgarosforum_role', 'moderator');
+                        break;
+                    case 'administrator':
+                        update_user_meta($user_id, 'asgarosforum_role', 'administrator');
+                        break;
+                    case 'banned':
+                        update_user_meta($user_id, 'asgarosforum_role', 'banned');
+                        break;
+                }
             }
         }
     }
@@ -511,9 +514,16 @@ class AsgarosForumPermissions {
 
     // Checks if a user can access a category.
     public function can_access_category($user_id, $category_id) {
+        // Get the access level of the category first.
         $category_access_level = get_term_meta($category_id, 'category_access', true);
 
+        // Check moderator access.
         if ($category_access_level === 'moderator' && !$this->isModerator($user_id)) {
+            return false;
+        }
+
+        // Check usergroup access.
+        if (!AsgarosForumUserGroups::canUserAccessForumCategory($user_id, $category_id)) {
             return false;
         }
 

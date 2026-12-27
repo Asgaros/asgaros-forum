@@ -56,7 +56,7 @@ class AsgarosForumContent {
         if (isset($_POST['message'])) {
             $message = $_POST['message'];
             $message = wp_unslash($message); // Required because otherwise links of embedded images or URLs are broken across multiple edits.
-            $message = wp_kses_post($message);
+            $message = $this->asgarosforum->kses_filter($message);
             $message = apply_filters('asgarosforum_filter_content_before_insert', $message);
             $this->data_content = $message;
         }
