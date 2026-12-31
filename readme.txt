@@ -86,6 +86,7 @@ Please report security bugs found in the source code of the Asgaros Forum plugin
 6. Manage general options
 
 == Changelog ==
+* Fixed: Privilege Escalation vulnerability in signatures functionality
 * Fixed: Hide site-admins in memberslist option doesn't work on installations with a non-default table prefix
 = 3.6.5 =
 * Fixed: Cross Site Scripting (XSS) vulnerability in mentioning functionality

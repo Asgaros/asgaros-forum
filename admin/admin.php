@@ -154,7 +154,7 @@ class AsgarosForumAdmin {
                 echo '<th><label for="asgarosforum_signature">'.esc_html__('Signature', 'asgaros-forum').'</label></th>';
                 echo '<td>';
                 echo '<textarea rows="5" cols="30" name="asgarosforum_signature" id="asgarosforum_signature">';
-				echo wp_kses_post(get_user_meta($user->ID, 'asgarosforum_signature', true));
+				echo esc_textarea(get_user_meta($user->ID, 'asgarosforum_signature', true));
 				echo '</textarea>';
 
                 // Show info about allowed HTML tags.
@@ -225,7 +225,7 @@ class AsgarosForumAdmin {
 
                         update_user_meta($user_id, 'asgarosforum_signature', trim(wp_kses($_POST['asgarosforum_signature'], $allowed_signature_html_tags)));
                     } else {
-                        update_user_meta($user_id, 'asgarosforum_signature', sanitize_textarea_field($_POST['asgarosforum_signature']));
+                        update_user_meta($user_id, 'asgarosforum_signature', sanitize_textarea_field(wp_kses_no_null($_POST['asgarosforum_signature'])));
                     }
                 } else {
                     delete_user_meta($user_id, 'asgarosforum_signature');
