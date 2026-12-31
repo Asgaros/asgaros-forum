@@ -117,13 +117,27 @@ class AsgarosForumUploads {
 		}
 	}
 
-	public function upload_files($post_id, $uploadList) {
+    // Checks if the current user can upload files.
+    public function current_user_can_upload_files() {
+        // Cancel if guest-uploads are not allowed and the current user is not logged in.
+        if ($this->asgarosforum->options['upload_permission'] != 'everyone' && !is_user_logged_in()) {
+            return false;
+        }
+        
+        // Cancel if only moderators can upload files but the current user is not at least a moderator.
+        if ($this->asgarosforum->options['upload_permission'] == 'moderator' && !$this->asgarosforum->permissions->isModerator('current')) {
+            return false;
+        }
+
+        return true;
+    }
+
+	public function upload_files($post_id, $files) {
 		$path  = $this->upload_path.$post_id.'/';
 		$links = array();
-		$files = $uploadList;
 
 		// When there are files to upload, create the folders first.
-        if (!empty($files)) {
+        if (!empty($files) && $this->current_user_can_upload_files()) {
             $this->create_upload_folders($path);
 		}
 
@@ -160,7 +174,7 @@ class AsgarosForumUploads {
             }
 
 			// Upload new files.
-	        if (!empty($files)) {
+	        if (!empty($files) && $this->current_user_can_upload_files()) {
 				$temporary_file_paths = array_map('sanitize_text_field', $_FILES['forumfile']['tmp_name']);
 
 	            foreach ($files as $index => $name) {
@@ -251,11 +265,9 @@ class AsgarosForumUploads {
 		// Show upload controls.
         if ($this->asgarosforum->options['allow_file_uploads']) {
 			// Dont show upload controls under certain conditions.
-			if (!is_user_logged_in() && $this->asgarosforum->options['upload_permission'] != 'everyone') {
-				return;
-			} else if (!$this->asgarosforum->permissions->isModerator('current') && $this->asgarosforum->options['upload_permission'] == 'moderator') {
-				return;
-			}
+            if (!$this->current_user_can_upload_files()) {
+                return;
+            }
 
 			echo '<div class="editor-row editor-row-uploads">';
 				echo '<span class="row-title">'.esc_html__('Upload Files:', 'asgaros-forum').'</span>';
