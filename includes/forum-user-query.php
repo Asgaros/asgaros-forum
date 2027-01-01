@@ -166,7 +166,13 @@ class AsgarosForumUserQuery {
 		}
 
 		if ($role !== false) {
-			$meta_sql = "SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key = 'wp_capabilities' AND meta_value LIKE '%\"{$role}\"%'";
+            $capabilities_key = $wpdb->prefix.'capabilities';
+
+			$meta_sql = $wpdb->prepare(
+                "SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key = %s AND meta_value LIKE %s",
+                $capabilities_key,
+                '%"'.$wpdb->esc_like($role).'"%'
+            );
 
 			$found_user_ids = $wpdb->get_col($meta_sql);
 
